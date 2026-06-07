@@ -1,0 +1,76 @@
+2026-06-07 22:34:15,770 | INFO | Loading FinBERT
+2026-06-07 22:34:16,876 | WARNING | Xet Storage is enabled for this repo, but the 'hf_xet' package is not installed. Falling back to regular HTTP download. For better performance, install the package with: `pip install huggingface_hub[hf_xet]` or `pip install hf_xet`
+2026-06-07 22:35:17,375 | WARNING | Xet Storage is enabled for this repo, but the 'hf_xet' package is not installed. Falling back to regular HTTP download. For better performance, install the package with: `pip install huggingface_hub[hf_xet]` or `pip install hf_xet`
+2026-06-07 22:59:56,790 | INFO | Loading FinBERT
+2026-06-07 22:59:59,037 | INFO | Paper mode using yfinance fallback because Alpaca keys are missing
+2026-06-07 23:00:01,830 | INFO | saved_state equity=100000.00 cash=100000.00 positions={'NVDA': 0.0, 'AAPL': 0.0, 'MSFT': 0.0}
+2026-06-07 23:55:57,852 | INFO | Loading FinBERT
+2026-06-07 23:56:00,013 | INFO | Paper mode: yfinance fallback (no Alpaca keys)
+2026-06-07 23:56:00,014 | INFO | Loaded previous state from disk
+2026-06-07 23:56:01,824 | INFO | Computing vol series using garch method...
+2026-06-07 23:56:02,013 | ERROR | Live loop error: unsupported format string passed to Series.__format__
+Traceback (most recent call last):
+  File "C:\Users\reset\OneDrive\Documents\AI_Sentiment_Arbitrage\sentiment_arbitrage.py", line 1382, in run_paper_or_live
+    target_weights, confidence, _frames = get_latest_live_signals(
+                                          ~~~~~~~~~~~~~~~~~~~~~~~^
+        TICKERS, market_feed, news_feed, finbert
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "C:\Users\reset\OneDrive\Documents\AI_Sentiment_Arbitrage\sentiment_arbitrage.py", line 1273, in get_latest_live_signals
+    f"kelly={last['kelly']:.4f}  "
+            ^^^^^^^^^^^^^^^^^^^
+TypeError: unsupported format string passed to Series.__format__
+2026-06-08 00:05:31,099 | INFO | Loading FinBERT
+2026-06-08 00:05:33,438 | INFO | Paper mode: yfinance fallback (no Alpaca keys)
+2026-06-08 00:05:33,439 | INFO | Loaded previous state from disk
+2026-06-08 00:05:34,807 | INFO | Computing vol series using garch method...
+2026-06-08 00:05:35,430 | INFO | Computing vol series using garch method...
+2026-06-08 00:05:36,025 | INFO | Computing vol series using garch method...
+2026-06-08 00:05:36,238 | INFO | {'ticker': 'AAPL', 'side': 'BUY', 'qty': 4.920037, 'target_weight': 0.015121, 'current_weight': 0.0, 'delta_weight': 0.015121, 'confidence': 0.562177, 'client_order_id': 'AAPL-20260607220536-59bade68'}
+2026-06-08 00:05:36,238 | INFO | PAPER_FILL AAPL side=BUY qty=4.9200 price=307.56 client_order_id=AAPL-20260607220536-59bade68
+2026-06-08 00:05:36,239 | INFO | {'ticker': 'MSFT', 'side': 'BUY', 'qty': 0.926854, 'target_weight': 0.003862, 'current_weight': 0.0, 'delta_weight': 0.003862, 'confidence': 0.562177, 'client_order_id': 'MSFT-20260607220536-5e347d37'}
+2026-06-08 00:05:36,239 | INFO | PAPER_FILL MSFT side=BUY qty=0.9269 price=416.96 client_order_id=MSFT-20260607220536-5e347d37
+2026-06-08 00:05:36,239 | INFO | {'ticker': 'NVDA', 'side': 'BUY', 'qty': 2.967677, 'target_weight': 0.006087, 'current_weight': 0.0, 'delta_weight': 0.006087, 'confidence': 0.562177, 'client_order_id': 'NVDA-20260607220536-5bb93ef6'}
+2026-06-08 00:05:36,239 | INFO | PAPER_FILL NVDA side=BUY qty=2.9677 price=205.24 client_order_id=NVDA-20260607220536-5bb93ef6
+2026-06-08 00:05:36,239 | INFO | equity=99996.24  prev=100000.00  peak=100000.00  daily_pnl=-0.0038%  drawdown=-0.0038%
+2026-06-08 00:05:36,240 | INFO | saved_state equity=99996.24 cash=97489.25 positions={'NVDA': 2.9676771422208237, 'AAPL': 4.920036656319421, 'MSFT': 0.9268539913079759}
+2026-06-08 00:09:02,470 | INFO | Loading FinBERT
+2026-06-08 00:09:04,526 | INFO | Paper mode: yfinance fallback (no Alpaca keys)
+2026-06-08 00:09:04,527 | INFO | Loaded previous state from disk
+2026-06-08 00:09:06,104 | INFO | Computing vol series using garch method...
+2026-06-08 00:09:06,705 | INFO | Computing vol series using garch method...
+2026-06-08 00:09:07,285 | INFO | Computing vol series using garch method...
+2026-06-08 00:09:07,454 | INFO | {'ticker': 'AAPL', 'side': 'BUY', 'qty': 4.920037, 'target_weight': 0.015121, 'current_weight': 0.0, 'delta_weight': 0.015121, 'confidence': 0.562177, 'client_order_id': 'AAPL-20260607220907-8693e323'}
+2026-06-08 00:09:07,454 | INFO | PAPER_FILL AAPL side=BUY qty=4.9200 price=307.56 client_order_id=AAPL-20260607220907-8693e323
+2026-06-08 00:09:07,454 | INFO | {'ticker': 'MSFT', 'side': 'BUY', 'qty': 0.926854, 'target_weight': 0.003862, 'current_weight': 0.0, 'delta_weight': 0.003862, 'confidence': 0.562177, 'client_order_id': 'MSFT-20260607220907-88963a45'}
+2026-06-08 00:09:07,454 | INFO | PAPER_FILL MSFT side=BUY qty=0.9269 price=416.96 client_order_id=MSFT-20260607220907-88963a45
+2026-06-08 00:09:07,455 | INFO | {'ticker': 'NVDA', 'side': 'BUY', 'qty': 2.967677, 'target_weight': 0.006087, 'current_weight': 0.0, 'delta_weight': 0.006087, 'confidence': 0.562177, 'client_order_id': 'NVDA-20260607220907-cb84398c'}
+2026-06-08 00:09:07,455 | INFO | PAPER_FILL NVDA side=BUY qty=2.9677 price=205.24 client_order_id=NVDA-20260607220907-cb84398c
+2026-06-08 00:09:07,455 | INFO | equity=99996.24  prev=99996.24  peak=100000.00  daily_pnl=0.0000%  drawdown=-0.0038%
+2026-06-08 00:09:07,456 | INFO | saved_state equity=99996.24 cash=97489.25 positions={'NVDA': 2.9676771422208237, 'AAPL': 4.920036656319421, 'MSFT': 0.9268539913079759}
+2026-06-08 00:16:28,758 | INFO | Loading FinBERT
+2026-06-08 00:16:30,891 | INFO | Paper mode: yfinance fallback (no Alpaca keys)
+2026-06-08 00:16:30,891 | INFO | Loaded previous state from disk
+2026-06-08 00:16:32,303 | INFO | Computing vol series using garch method...
+2026-06-08 00:16:32,858 | INFO | Computing vol series using garch method...
+2026-06-08 00:16:33,431 | INFO | Computing vol series using garch method...
+2026-06-08 00:16:33,596 | INFO | {'ticker': 'AAPL', 'side': 'BUY', 'qty': 4.920037, 'target_weight': 0.015121, 'current_weight': 0.0, 'delta_weight': 0.015121, 'confidence': 0.562177, 'client_order_id': 'AAPL-20260607221633-b57a6bc9'}
+2026-06-08 00:16:33,596 | INFO | PAPER_FILL AAPL side=BUY qty=4.9200 price=307.56 client_order_id=AAPL-20260607221633-b57a6bc9
+2026-06-08 00:16:33,596 | INFO | {'ticker': 'MSFT', 'side': 'BUY', 'qty': 0.926854, 'target_weight': 0.003862, 'current_weight': 0.0, 'delta_weight': 0.003862, 'confidence': 0.562177, 'client_order_id': 'MSFT-20260607221633-2f0f1e9b'}
+2026-06-08 00:16:33,596 | INFO | PAPER_FILL MSFT side=BUY qty=0.9269 price=416.96 client_order_id=MSFT-20260607221633-2f0f1e9b
+2026-06-08 00:16:33,596 | INFO | {'ticker': 'NVDA', 'side': 'BUY', 'qty': 2.967677, 'target_weight': 0.006087, 'current_weight': 0.0, 'delta_weight': 0.006087, 'confidence': 0.562177, 'client_order_id': 'NVDA-20260607221633-79cc77a4'}
+2026-06-08 00:16:33,596 | INFO | PAPER_FILL NVDA side=BUY qty=2.9677 price=205.24 client_order_id=NVDA-20260607221633-79cc77a4
+2026-06-08 00:16:33,596 | INFO | equity=99996.24  prev=99996.24  peak=100000.00  daily_pnl=0.0000%  drawdown=-0.0038%
+2026-06-08 00:16:33,597 | INFO | saved_state equity=99996.24 cash=97489.25 positions={'NVDA': 2.9676771422208237, 'AAPL': 4.920036656319421, 'MSFT': 0.9268539913079759}
+2026-06-08 00:20:04,594 | INFO | Loading FinBERT
+2026-06-08 00:24:58,418 | INFO | Loading FinBERT
+2026-06-08 00:26:15,793 | INFO | Loading FinBERT
+2026-06-08 00:46:28,869 | INFO | Loading FinBERT
+2026-06-08 00:46:32,385 | INFO | Computing vol series using garch method...
+2026-06-08 00:46:33,698 | INFO | Computing vol series using garch method...
+2026-06-08 00:46:34,958 | INFO | Computing vol series using garch method...
+2026-06-08 00:50:51,850 | INFO | Loading FinBERT
+2026-06-08 00:50:55,384 | INFO | Computing vol series using garch method...
+2026-06-08 00:50:56,728 | INFO | Computing vol series using garch method...
+2026-06-08 00:50:57,796 | INFO | Computing vol series using garch method...

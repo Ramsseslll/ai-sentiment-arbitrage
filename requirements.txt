@@ -1,0 +1,8 @@
+yfinance
+pandas
+numpy
+matplotlib
+transformers
+torch
+requests
+alpaca-py
