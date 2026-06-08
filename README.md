@@ -1,8 +1,6 @@
-Detect market inefficiencies using AI-driven sentiment signals from news + social media in real time.
+# AI Sentiment-Driven Trading & Arbitrage System
 
-# Sentiment + Momentum Portfolio System
-
-A research and paper-trading system that combines NLP-based financial sentiment with trend and momentum signals, then applies volatility targeting, transaction costs, and portfolio risk controls.
+A multi-source AI trading system that combines NLP sentiment analysis from news and social media with momentum strategies to detect market inefficiencies and generate portfolio signals.
 
 ![Portfolio Results](portfolio_results.png)
 
