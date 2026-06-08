@@ -2,7 +2,8 @@
 
 A multi-source AI trading system that combines NLP sentiment analysis from news and social media with momentum strategies to detect market inefficiencies and generate portfolio signals.
 
-![Portfolio Results](https://raw.githubusercontent.com/Ramsseslll/ai-sentiment-arbitrage/main/portfolio_results.png)
+![Portfolio Results](portfolio_results.png)
+
 ## What It Does
 
 This project builds a leakage-safe quantitative workflow that:
