@@ -101,21 +101,6 @@ For backtests, create a `news_dataset.csv` file with at least:
 ## Automation
 
 A GitHub Actions workflow (`.github/workflows/daily_ai_scan.yml`) runs the backtest automatically on weekdays and uploads the latest chart as an artifact. The workflow uses **backtest mode** so it runs without broker credentials. Keep live trading on your own machine or server with secrets.
-
-## Push to GitHub
-
-```bash
-pip install -r requirements.txt
-python sentiment_arbitrage.py
-
-git init
-git add .
-git commit -m "Initial commit: sentiment + momentum portfolio system"
-git branch -M main
-git remote add origin https://github.com/Ramsseslll/ai-sentiment-arbitrage.git
-git push -u origin main
-```
-
 ## Disclaimer
 
 This is an educational and research project. It is not financial advice and should not be used with real capital until it has been thoroughly tested in paper trading.
