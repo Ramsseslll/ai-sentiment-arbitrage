@@ -1,5 +1,7 @@
 # AI Sentiment-Driven Trading & Arbitrage System
 
+A production-style quantitative trading system integrating NLP, volatility modeling, and portfolio risk controls.
+
 A multi-source AI trading system that combines NLP sentiment analysis from news and social media with momentum strategies to detect market inefficiencies and generate portfolio signals.
 
 ![Portfolio Results](https://raw.githubusercontent.com/Ramsseslll/ai-sentiment-arbitrage/main/portfolio_results.png)
@@ -25,6 +27,14 @@ Many simple technical strategies fail because they ignore sentiment and market c
 - momentum
 - news sentiment
 - risk-aware position sizing
+
+## Key Signals
+
+- Sentiment (FinBERT NLP on news)
+- Momentum (short + medium-term trends)
+- Volatility targeting (GARCH(1,1))
+- Kelly-style position sizing
+- Risk filters (drawdown + turnover caps)
 
 ## Modes
 
