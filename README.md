@@ -3,7 +3,6 @@
 A multi-source AI trading system that combines NLP sentiment analysis from news and social media with momentum strategies to detect market inefficiencies and generate portfolio signals.
 
 ![Portfolio Results](portfolio_results.png)
-
 ## What It Does
 
 This project builds a leakage-safe quantitative workflow that:
