@@ -1,4 +1,4 @@
-🚀 Detect market inefficiencies using AI-driven sentiment signals from news + social media in real time.
+Detect market inefficiencies using AI-driven sentiment signals from news + social media in real time.
 
 # Sentiment + Momentum Portfolio System
 
