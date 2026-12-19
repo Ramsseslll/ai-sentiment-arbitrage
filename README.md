@@ -1,106 +1,75 @@
-# AI Sentiment-Driven Trading & Arbitrage System
+# Sentiment + Momentum | Research Backtest (FinBERT)
 
-A production-style quantitative trading system integrating NLP, volatility modeling, and portfolio risk controls.
+A research-oriented news headline sentiment and momentum portfolio backtest using the historical FinBERT/GARCH engine. The historic repository name is retained for existing links.
 
-A multi-source AI trading system that combines NLP sentiment analysis from news and social media with momentum strategies to detect market inefficiencies and generate portfolio signals.
+![Historical sentiment-backtest performance chart (reference snapshot; not independent validation).](portfolio_results.png)
 
-![Portfolio Results](https://raw.githubusercontent.com/Ramsseslll/ai-sentiment-arbitrage/main/portfolio_results.png)
+*Historical sentiment-backtest performance chart (reference snapshot; not independent validation).*
 
-## What It Does
+## Quick start (GUI from terminal)
 
-This project builds a leakage-safe quantitative workflow that:
+Requires **Python 3.11+** and access to any external data/model assets used by the engine.
 
-1. Loads historical prices
-2. Ingests timestamped news headlines
-3. Scores them with FinBERT
-4. Aligns news to the next trading session
-5. Builds technical + sentiment features
-6. Sizes positions using Kelly-style logic and volatility targeting
-7. Simulates a multi-asset portfolio with costs and slippage
-8. Reports Sharpe, Sortino, Calmar, and drawdown
+```bash
+python -m pip install -r requirements.txt -r requirements-gui.txt
+python gui_app.py
+```
 
-## Why It Matters
+> Run the install/GUI commands with the **virtual environment's interpreter**. On Windows PowerShell, use `.\.venv\Scripts\python.exe`; on macOS/Linux, use `.venv/bin/python`. Full instructions: [README_GUI.md](README_GUI.md).
 
-Many simple technical strategies fail because they ignore sentiment and market context. This project tries to improve signal quality by combining:
+The browser dashboard runs **locally at `http://127.0.0.1:7860`**, shows calculation logs, charts, available tables and report downloads. It does not publish an application or place trades. Stop with `Ctrl+C`.
 
-- price trend
-- momentum
-- news sentiment
-- risk-aware position sizing
+## Engine — terminal-only
 
-## Key Signals
+```bash
+python safe_backtest.py
+```
 
-- Sentiment (FinBERT NLP on news)
-- Momentum (short + medium-term trends)
-- Volatility targeting (GARCH(1,1))
-- Kelly-style position sizing
-- Risk filters (drawdown + turnover caps)
+## Methodology
 
-## Modes
+Historical headline text is scored by FinBERT, aligned to price observations, and combined with momentum/volatility sizing and a simulated portfolio. GUI entrypoint `safe_backtest.py` **requires backtest mode** and does not access broker-execution functions.
 
-The script supports three modes:
+## Research pipeline and risk controls
 
-- `backtest` — historical research
-- `paper` — simulated live trading
-- `live` — broker-connected execution scaffold
+The existing engine (`sentiment_arbitrage.py`) implements a multi-step research pipeline: data ingestion, FinBERT financial headline scoring, alignment with historical sessions, trend/momentum features, GARCH volatility when the optional `arch` package is present, exposure sizing and a portfolio simulation with estimated friction costs. The original source includes prototype paper/broker adapters; these are **not part of the GUI** and are not represented as production-ready. No trade-order method is called by `safe_backtest.py`.
 
-Set the mode with the `TRADING_MODE` environment variable (defaults to `backtest` in code).
+The five-row `news_dataset.csv` is a deliberately small input schema example. This tiny set **cannot** support rigorous estimates of alpha, statistical significance, out-of-sample predictive accuracy or risk-adjusted live performance. A serious evaluation would require a timestamp-verifiable historical news archive, walk-forward tests, carefully controlled release times and a robust independent benchmark.
 
-## How to Run Locally
+### Historical simulation != live capability
 
-1. Clone the repository:
+The original engine fixes `TRADING_MODE` in the Python source. Merely exporting a new environment variable cannot switch this version safely to paper/live trading; earlier README instructions suggesting that it could were inaccurate. Neither the original broker adapters nor risk kill-switch behaviour was audited with a broker service as part of this release.
 
-   ```bash
-   git clone https://github.com/Ramsseslll/ai-sentiment-arbitrage.git
-   cd ai-sentiment-arbitrage
-   ```
+## Generated outputs
 
-2. Install dependencies:
+`portfolio_results.png` and the engine console; the historical backtest script also writes `trading.log` locally.
 
-   ```bash
-   pip install -r requirements.txt
-   ```
+## Quality improvements in this update
 
-   Optional: install `arch` for GARCH volatility forecasting (`pip install arch`). Without it, the system falls back to rolling standard deviation. For backtests only, `alpaca-py` and `requests` are optional; keep them for the live path.
+Added a strictly research-only GUI entrypoint, removed the documentation mismatch about modes and live execution, excluded runtime trading state from generated commits, and documented external dependency and model limitations.
 
-3. Run a backtest:
+## Validation
 
-   ```bash
-   python sentiment_arbitrage.py
-   ```
+```bash
+python -m unittest discover -s tests -v
+python -m unittest discover -s gui_tests -v
+```
 
-4. To use paper mode:
+`tests/` includes offline unit tests (where provided). These do not replace testing against a real market-data feed, real broker, or verifying full academic causal claims. See [release-quality notes](docs/release_quality.md).
 
-   ```bash
-   # Windows
-   set TRADING_MODE=paper
-   python sentiment_arbitrage.py
+## Limitations and data provenance
 
-   # macOS / Linux
-   export TRADING_MODE=paper
-   python sentiment_arbitrage.py
-   ```
+This repository does not ingest social media and is not a verified arbitrage engine. Five example headlines in the bundled 2023 CSV are too few to validate alpha. The original source fixes `TRADING_MODE` to backtest and ignores the README's former environment-variable claim. Paper/live adapters are **not** certified or exposed through the GUI. The backtest requires Yahoo Finance, FinBERT downloads, and potentially PyTorch/`arch`.
 
-5. To use live mode, set your broker environment variables first and verify the broker adapter is configured correctly:
+Project files from the original GitHub repository remain in place. Apply this update **as a merge**, not as a folder replacement. The output filenames may overwrite earlier chart snapshots after successful analysis.
 
-   ```bash
-   set ALPACA_API_KEY=your_key
-   set ALPACA_SECRET_KEY=your_secret
-   set TRADING_MODE=live
-   python sentiment_arbitrage.py
-   ```
+## Public-repository safety
 
-## Data Requirements
-
-For backtests, create a `news_dataset.csv` file with at least:
-
-- `timestamp`
-- `ticker`
-- `headline`
+The historical repository already tracked `portfolio_state.json` and `trading.log`. `.gitignore` stops **new untracked** copies from being added, but it does not untrack files that were already committed. Before publishing, inspect them for secrets, account state or personal information and, if appropriate, untrack using `git rm --cached portfolio_state.json trading.log` (preserves local copies); older commits remain in history and require separate consideration. Never commit API keys, tokens or broker secrets.
 
 ## Automation
 
-A GitHub Actions workflow (`.github/workflows/daily_ai_scan.yml`) runs the backtest automatically on weekdays and uploads the latest chart as an artifact. The workflow uses **backtest mode** so it runs without broker credentials. Keep live trading on your own machine or server with secrets.
-## Disclaimer
+The quality CI runs deterministic offline tests. The scheduled scan, if installed, uses GitHub Actions **artifacts only** and does not commit broker state or logs back to public GitHub. Schedule times are not guaranteed market-close execution and upstream data availability can vary.
 
-This is an educational and research project. It is not financial advice and should not be used with real capital until it has been thoroughly tested in paper trading.
+## Usage
+
+Educational and reproducibility purposes only. This is not a recommendation to trade or a certified production system.

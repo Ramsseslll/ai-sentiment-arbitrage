@@ -1,19 +1,21 @@
-# Python
+# Local GUI and interpreter files
+.venv/
 __pycache__/
 *.py[cod]
-*.egg-info/
-.venv/
-venv/
-env/
-
-# Secrets / local config
+.pytest_cache/
+.DS_Store
 .env
 .env.*
+!.env.example
 
-# IDE
-.vscode/
-.idea/
+# Python local cache and security-sensitive settings
+__pycache__/
+*.py[cod]
+.venv/
+.env
+.env.*
+!.env.example
 
-# OS
-.DS_Store
-Thumbs.db
+# Broker state, logs and local secrets must never enter a public repository
+portfolio_state.json
+trading.log

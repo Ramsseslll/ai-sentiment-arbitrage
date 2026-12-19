@@ -1,0 +1,26 @@
+{
+  "title": "Sentiment & Momentum Research",
+  "subtitle": "FinBERT sentiment, trend signals, volatility-aware sizing and portfolio backtesting.",
+  "commands": [
+    [
+      "{python}",
+      "safe_backtest.py"
+    ]
+  ],
+  "env": {
+    "TRADING_MODE": "backtest"
+  },
+  "primary": null,
+  "secondary": null,
+  "markdown": null,
+  "images": [
+    "portfolio_results.png"
+  ],
+  "files": [
+    "portfolio_results.png"
+  ],
+  "timeout": 600,
+  "focus": "Runs the existing historical backtesting engine; the GUI does not expose live brokerage execution.",
+  "note": "Research backtests only. This dashboard never submits orders. FinBERT downloads and historical market data require network access; example news contains only five historical headlines.",
+  "static_notice": "A portfolio_results.png from an earlier run may remain in the repository until a successful new backtest; use the engine console to confirm that the new report was generated."
+}
